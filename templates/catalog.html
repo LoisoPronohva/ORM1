@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог телефонов</title>
+</head>
+<body>
+    <h1>Каталог телефонов</h1>
+
+    <p>
+        Сортировка:
+        <a href="?sort=name">по названию</a> |
+        <a href="?sort=min_price">сначала дешёвые</a> |
+        <a href="?sort=max_price">сначала дорогие</a>
+    </p>
+
+    <ul>
+        {% for phone in phones %}
+            <li>
+                <a href="/catalog/{{ phone.slug }}/">
+                    <h2>{{ phone.name }}</h2>
+                    <p>Цена: {{ phone.price }} ₽</p>
+                    <img src="{{ phone.image }}" alt="{{ phone.name }}" width="200">
+                </a>
+            </li>
+        {% empty %}
+            <li>Нет телефонов в базе.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
